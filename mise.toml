@@ -1,0 +1,25 @@
+[tools]
+node = "26"
+hk = "2.18.0"         # git hooks (hk.pkl), also run in CI
+arbitre = "3.1.0"     # workflow correctness, security and policy
+
+[tasks.setup]
+description = "Install the git hooks. Run once for each clone"
+run = "hk install --mise"
+
+[tasks.build]
+description = "Build the site into dist/"
+run = "node scripts/build.mjs"
+
+[tasks.dev]
+description = "Build the site, then serve it on http://127.0.0.1:4327"
+depends = ["build"]
+run = "python3 -m http.server 4327 --bind 127.0.0.1 --directory dist"
+
+[tasks.lint]
+description = "Run every check of hk.pkl on the whole tree"
+run = "hk check --all"
+
+[tasks.check]
+description = "Run lint and the build, the same as CI"
+depends = ["lint", "build"]
