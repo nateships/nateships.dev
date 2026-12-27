@@ -273,11 +273,13 @@
     gap: 14px;
     font-size: 13px;
   }
-  nav .out {
-    display: none;
+  .profile {
+    justify-content: center;
+    min-width: 32px;
   }
-  nav .github {
-    width: 17px;
+  .profile span,
+  .profile .out {
+    display: none;
   }
   nav a,
   summary {
