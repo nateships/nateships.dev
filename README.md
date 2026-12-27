@@ -1,11 +1,51 @@
 # nateships.dev
 
-The home page of [nateships.dev](https://nateships.dev): one static page, with no build step.
+Nate’s open source apps and projects, built as a static site. The CRT cycles through the featured apps. Tap the sun or moon to change the time of day, or the window to toggle rain. The site is silent. The desk uses a small 2D canvas over the two static illustrations and needs no WebGL.
 
-- `public/index.html` has the projects. To add an app, copy an `<article>` and give it a color in `public/style.css`.
-- `public/main.js` gets the latest version of each app from GitHub.
-- `scripts/wordmark.mjs` draws the name and the favicon. Run `node scripts/wordmark.mjs` after a change.
+Use the orange cursor at the end of the wordmark to pause or resume animations. The scene also stops when out of view and respects the system’s reduced-motion preference. Every desk control works by click, tap, or keyboard.
 
-To see the page: `npx serve public`
+<details>
+<summary>Desk secrets</summary>
 
-Vercel deploys `main`.
+- Tap the keyboard to ship a release and light up the skyline.
+- The floppy disks load Emma’s screensaver. Tap again to eject it.
+- Pet Emma three times in quick succession for extra hearts.
+- The coffee speeds up the typing in the hemodiff scene.
+
+</details>
+
+## Run locally
+
+Use Node.js 22 or newer. No packages or credentials are needed.
+
+```sh
+node scripts/build.mjs
+python3 -m http.server 4327 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local page](http://127.0.0.1:4327). Run the build again after editing. The generated HTML includes every project, screenshot, link, and applicable install command. JavaScript adds tabs, copying, a zoom viewer, and the desk interactions.
+
+## Add a project
+
+Append one object to [projects.json](./projects.json). The only required fields for a list entry are a unique GitHub repository slug in `repo` and a `description`. The build creates the GitHub URL, project menu item, and anchor automatically. Use `name` for an alternate display name.
+
+Optional fields include `website`, `guide`, `version` (release tag), `command`, and `icon`. For a featured app, set `featured` to true and include a `screenshot`, its `size` in pixels as [width, height], and `alt` text. Images are relative to [public](./public). The optional `logo` is a complete wordmark. The optional `scene` selects custom CRT artwork.
+
+Vercel builds and `node scripts/build.mjs --refresh` check public GitHub releases for versioned entries. A failed lookup falls back to the version in the file. The page makes no GitHub API requests from visitors’ browsers. Update saved versions periodically so offline builds stay current.
+
+## Deployment
+
+[vercel.json](./vercel.json) builds `dist/` with Node and redirects any incoming www requests to the canonical root. Use only `nateships.dev` as the site's custom domain. The root domain loads [Vercel Web Analytics](https://vercel.com/docs/analytics/quickstart). Collection requires Web Analytics to be enabled in the Vercel project.
+
+## Design notes
+
+[Teenage Engineering](https://teenage.engineering/products/ep-133) gives physical controls clear identities, [Rauno](https://rauno.me/) builds a page around one memorable visual, and [Linear](https://linear.app/) puts the product in front of readers early. [jdx.dev](https://jdx.dev/) informed the short, practical project summaries.
+
+Five directions were explored. A live diff centered hemodiff, a role console favored rolle, and a timer favored SleepBar. A package shelf put installation first but left little room to play. The after-hours desk brings all three together. Code changes appear on the CRT, a key unlocks the cloud, and SleepBar turns day to night. Emma connects the desk, screensaver, favicon, and social preview.
+
+## Assets
+
+- The app marks and screenshots come from [hemodiff](https://github.com/nateships/hemodiff), [rolle](https://github.com/nateships/rolle), [SleepBar](https://github.com/nateships/sleepbar), and [NateOS](https://github.com/nateships/nateos).
+- The Go gopher in the rolle artwork is by [Renee French](https://go.dev/blog/gopher), adapted by rolle under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Mona Sans and Geist Mono are served locally with their licenses in [public/fonts](./public/fonts).
+- The desk scenes are original pixel illustrations. The site includes no reference photos or commit feed.

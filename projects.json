@@ -1,0 +1,73 @@
+[
+  {
+    "repo": "hemodiff",
+    "website": "https://hemodiff.nateships.dev",
+    "version": "v0.1.0",
+    "icon": "hemodiff-mark.svg",
+    "logo": "hemodiff.svg",
+    "intro": "Diff anything.",
+    "description": "Compare text, folders, Git changes, images, PDFs, and CSV files.",
+    "command": "brew install --cask nateships/tap/hemodiff",
+    "featured": true,
+    "screenshot": "hemodiff.webp",
+    "alt": "hemodiff showing two versions of a Python file side by side, with edits linked in blue and red.",
+    "size": [2560, 1640]
+  },
+  {
+    "repo": "rolle",
+    "scene": "cloud",
+    "website": "https://getrolle.com",
+    "version": "v0.21.6",
+    "icon": "rolle-icon.png",
+    "logo": "rolle.svg",
+    "intro": "Assume any role, any cloud.",
+    "description": "Get short-lived credentials for AWS, Azure, and Google Cloud.",
+    "command": "brew install --cask nateships/tap/rolle",
+    "featured": true,
+    "screenshot": "rolle.png",
+    "alt": "The rolle dashboard showing roles and sessions across AWS, Azure, and Google Cloud.",
+    "size": [2560, 1520]
+  },
+  {
+    "repo": "sleepbar",
+    "scene": "sleep",
+    "name": "SleepBar",
+    "website": "https://sleepbar.app",
+    "version": "v1.4.0",
+    "icon": "sleepbar-icon.webp",
+    "intro": "A sleep timer for your Mac.",
+    "description": "Put it to sleep after a while, at a set time, or when the music stops.",
+    "command": "brew install --cask nateships/tap/sleepbar",
+    "featured": true,
+    "screenshot": "sleepbar.webp",
+    "alt": "SleepBar’s menu with preset and custom timers, sleep modes, and a pre-sleep alert.",
+    "size": [690, 1334]
+  },
+  {
+    "repo": "nateos",
+    "name": "nate.cx",
+    "website": "https://nate.cx",
+    "icon": "nateos.svg",
+    "description": "My portfolio, built as a Mac desktop in your browser."
+  },
+  {
+    "repo": "homelab",
+    "symbol": "server",
+    "description": "GitOps at home with Talos on Proxmox, deployed by ArgoCD.",
+    "guide": "https://github.com/nateships/homelab#readme"
+  },
+  {
+    "repo": "abm-jamf-sync",
+    "version": "v1.2.0",
+    "symbol": "sync",
+    "description": "A GitHub Action that copies Apple Business Manager orders and AppleCare data to Jamf Pro.",
+    "guide": "https://github.com/nateships/abm-jamf-sync#quick-start",
+    "command": "uses: nateships/abm-jamf-sync@v1.2.0"
+  },
+  {
+    "repo": "dotfiles",
+    "symbol": "terminal",
+    "description": "One command to set up my shell on a new Mac with chezmoi.",
+    "command": "sh -c \"$(curl -fsLS get.chezmoi.io)\" -- init --apply nateships"
+  }
+]
