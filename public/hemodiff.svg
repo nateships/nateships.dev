@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="532" height="96" viewBox="0 0 532 96" role="img" aria-label="hemodiff">
+  <title>hemodiff</title>
+  <g fill-rule="evenodd">
+    <path fill="#FF3448" d="M0 27A27 27 0 1 1 54 27C54 55 10 51 0 87ZM13 22.5H41V31.5H13Z"/>
+    <path fill="#FFF4E9" transform="rotate(180 48 48)" d="M0 27A27 27 0 1 1 54 27C54 55 10 51 0 87ZM22.5 13H31.5V22.5H41V31.5H31.5V41H22.5V31.5H13V22.5H22.5Z"/>
+  </g>
+  <g transform="translate(122 12)">
+    <g fill="#FFF4E9" fill-rule="evenodd">
+      <path transform="translate(0 0)" d="M0 0H14V26C17 21 23 18 30 18C42 18 49 26 49 40V72H35V42C35 34 32 30 25 30C18 30 14 35 14 43V72H0Z"/>
+      <path transform="translate(55 0)" d="M51 50H14C15 58 20 62 27 62C33 62 36 60 38 56H51C48 67 39 73 26 73C10 73 0 62 0 46C0 30 10 18 26 18C43 18 53 30 51 50ZM14 40H38C37 33 33 29 26 29C20 29 15 33 14 40Z"/>
+      <path transform="translate(113 0)" d="M0 19H13V26C16 21 21 18 28 18C36 18 41 21 44 27C48 21 54 18 61 18C73 18 80 26 80 39V72H66V41C66 34 63 30 57 30C50 30 47 35 47 42V72H33V41C33 34 30 30 24 30C18 30 14 35 14 42V72H0Z"/>
+      <path transform="translate(199 0)" d="M27 73C11 73 0 62 0 45.5C0 29 11 18 27 18C43 18 54 29 54 45.5C54 62 43 73 27 73ZM27 61C35 61 40 55 40 45.5C40 36 35 30 27 30C19 30 14 36 14 45.5C14 55 19 61 27 61Z"/>
+      <path transform="translate(258 0)" d="M40 0H54V72H41V65C37 70 32 73 24 73C10 73 0 62 0 46C0 29 10 18 24 18C31 18 37 21 40 26ZM27 61C35 61 40.5 55 40.5 45.5C40.5 36 35 30 27 30C19 30 14 36 14 45.5C14 55 19 61 27 61Z"/>
+      <path transform="translate(321 0)" d="M0 19H14V72H0ZM-1 6A8 8 0 1 0 15 6A8 8 0 1 0 -1 6Z"/>
+      <path transform="translate(340 0)" d="M9 72V31H0V19H9V18C9 6 16 0 28 0H36V11H31C25 11 23 13 23 18V19H42V18C42 6 49 0 61 0H70V11H64C58 11 56 13 56 18V19H70V31H56V72H42V31H23V72Z"/>
+    </g>
+  </g>
+</svg>
