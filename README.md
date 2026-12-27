@@ -1,28 +1,20 @@
 # nateships.dev
 
-The home page of [nateships.dev](https://nateships.dev): liquid glass in front of a 3D scene that is drawn with characters. One static page, with no dependencies.
+The home page of [nateships.dev](https://nateships.dev). The name is drawn with one line for each project, and each line runs down the page to its project. One static page, with no dependencies.
 
 ## Add a project
 
-Add an entry to `projects.json`. The order in the file is the order on the page.
+Add an entry to `projects.json`. The name gets one more line. The order in the file is the order on the page, and the first project is open when the page loads.
 
 | Field | |
 |---|---|
-| `id`, `color`, `about`, `repo` | Necessary. `color` is `#rrggbb`, and `repo` is `owner/name`. |
+| `id`, `color`, `title`, `about`, `repo` | Necessary. `color` is `#rrggbb`, `title` has at most about 30 characters, and `repo` is `owner/name`. |
 | `name` | The name, if it is not the same as `id`. |
-| `website` | Adds a link, and the title goes there. |
+| `website` | Adds a link, and the name goes there. |
 | `install` | A command with a Copy button. |
 | `releases` | `true` adds a link with the latest version from GitHub. |
-| `stack` | A list of tools, for the terminal. |
 
-Pictures are optional. Put them in `public/projects/<id>/`:
-
-| File | Without it |
-|---|---|
-| `mark.svg`: a shape that becomes glass. Only its outline counts. Set `width` and `height`. | The name becomes glass. |
-| `screen.webp`: a screenshot, about 1600 px wide. | A terminal shows `about` and `stack`. |
-| `logo.svg`: the name as a picture. | The name is text. |
-| `icon.webp`: a square icon, before the name. | |
+For a picture, add `public/pictures/<id>.webp`, about 1600 x 1000 pixels. The page can cut off the right side and the bottom, so put the important part at the top left. Without a picture, the page shows `title` in large text.
 
 The page and its pictures are public, so use only demo data in a screenshot.
 
@@ -33,5 +25,5 @@ node build.mjs && npx serve public
 ```
 
 - `build.mjs` writes `public/index.html` from `projects.json` and `page.html`. Vercel runs it when it deploys `main`.
-- `public/stage.js` draws the glass and the characters. Without WebGL the page shows the name as text.
-- `public/main.js` has the Copy buttons and the versions.
+- `public/lines.js` has the shapes of the letters.
+- `public/page.js` moves the lines. It also gets the versions and the last update of each project from GitHub: the more recent the update, the thicker the line.
