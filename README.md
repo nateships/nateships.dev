@@ -16,14 +16,16 @@ Use the orange cursor at the end of the wordmark to pause or resume animations. 
 
 ## Run locally
 
-Use Node.js 22 or newer. No packages or credentials are needed.
+[mise](https://mise.jdx.dev) installs the tools and runs the tasks. No packages or credentials are needed.
 
 ```sh
-node scripts/build.mjs
-python3 -m http.server 4327 --bind 127.0.0.1 --directory dist
+mise install
+mise run setup   # git hooks, once per clone
+mise run dev     # build, then serve dist/
+mise run check   # lint and build, the same as CI
 ```
 
-Open [the local page](http://127.0.0.1:4327). Run the build again after editing. The generated HTML includes every project, screenshot, link, and applicable install command. JavaScript adds tabs, copying, a zoom viewer, and the desk interactions.
+Open [the local page](http://127.0.0.1:4327). Run `mise run build` again after editing. The generated HTML includes every project, screenshot, link, and applicable install command. JavaScript adds tabs, copying, a zoom viewer, and the desk interactions.
 
 ## Add a project
 
@@ -31,7 +33,7 @@ Append one object to [projects.json](./projects.json). The only required fields 
 
 Optional fields include `website`, `guide`, `version` (release tag), `command`, and `icon`. For a featured app, set `featured` to true and include a `screenshot`, its `size` in pixels as [width, height], and `alt` text. Images are relative to [public](./public). The optional `logo` is a complete wordmark. The optional `scene` selects custom CRT artwork.
 
-Vercel builds and `node scripts/build.mjs --refresh` check public GitHub releases for versioned entries. A failed lookup falls back to the version in the file. The page makes no GitHub API requests from visitors’ browsers. Update saved versions periodically so offline builds stay current.
+Vercel builds and `mise run build --refresh` check public GitHub releases for versioned entries. A failed lookup falls back to the version in the file. The page makes no GitHub API requests from visitors’ browsers. Update saved versions periodically so offline builds stay current.
 
 ## Deployment
 
