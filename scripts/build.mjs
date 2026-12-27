@@ -82,7 +82,7 @@ function spotlight(p, i) {
       ${links(p)}
     </article>
     <a class="shot${width < height ? " portrait" : ""}" href="/${esc(p.screenshot)}" aria-label="Enlarge ${esc(p.name)} screenshot">
-      <img src="/${esc(p.screenshot)}" alt="${esc(p.alt)}" width="${width}" height="${height}" ${i > 2 ? 'loading="lazy"' : ""}>
+      <img src="/${esc(p.screenshot)}" alt="${esc(p.alt)}" width="${width}" height="${height}"${i ? ' loading="lazy" fetchpriority="low"' : ""}>
       <span>${icon("zoom")}</span>
     </a>
   </div>`;
@@ -94,25 +94,60 @@ const row = (p) => `<article class="row" id="${p.repo}">
 </article>`;
 
 const close = `<button class="close" type="button" aria-label="Close">${icon("close")}</button>`;
+const site = "https://nateships.dev/";
+const title = "nateships — Open source Mac apps and developer tools";
+const description =
+  "Open source apps by Nate O’Farrell. Compare files with hemodiff, get temporary cloud credentials with rolle, and set a Mac sleep timer with SleepBar.";
+const image = site + "og.png";
+const imageAlt =
+  "nateships — I ship open source apps and developer tools. Emma sits beside a pixel-art computer overlooking the city at sunset.";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  description,
+  url: site,
+  image,
+  isPartOf: { "@type": "WebSite", name: "nateships", url: site },
+};
 const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b0b13">
-  <title>nateships — Open source apps and developer tools</title>
-  <meta name="description" content="Open source software by Nate O’Farrell. Compare files with hemodiff, manage cloud credentials with rolle, and put your Mac to sleep with SleepBar.">
-  <link rel="canonical" href="https://nateships.dev/">
-  <meta property="og:title" content="nateships">
-  <meta property="og:description" content="Open source apps and developer tools by Nate O’Farrell.">
-  <meta property="og:url" content="https://nateships.dev/">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${site}">
+
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://nateships.dev/og.png">
+  <meta property="og:site_name" content="nateships">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${site}">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(imageAlt)}">
+
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${image}">
+  <meta name="twitter:image:alt" content="${esc(imageAlt)}">
+
+  <link rel="icon" sizes="32x32" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">${JSON.stringify(structuredData).replaceAll("<", "\\u003c")}</script>
+
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/mona-sans.woff2">
-  <link rel="preload" as="image" href="/after-hours.webp">
+  <link rel="preload" as="image" href="/after-hours.webp" fetchpriority="high">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/responsive.css">
   <script type="module" src="/main.js"></script>
