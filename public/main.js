@@ -19,13 +19,24 @@ for (const button of document.querySelectorAll(".install button")) {
   });
 }
 
-// The version comes from GitHub, so a release needs no change here. If the
-// request fails, the link still says "Latest release".
+// The version comes from GitHub, so a release needs no change here. It is kept
+// for the visit, because GitHub allows 60 requests an hour. If a request fails,
+// the link still says "Latest release".
+async function version(repo) {
+  const saved = sessionStorage.getItem(repo);
+  if (saved) return saved;
+  const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+  if (!response.ok) throw new Error(response.status);
+  const tag = (await response.json()).tag_name.replace(/^v?/, "v");
+  sessionStorage.setItem(repo, tag);
+  return tag;
+}
+
 for (const link of document.querySelectorAll("[data-release]")) {
-  fetch(`https://api.github.com/repos/nateships/${link.dataset.release}/releases/latest`)
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then(({ tag_name }) => {
-      if (tag_name) link.textContent = tag_name.replace(/^v?/, "v");
-    })
-    .catch(() => {});
+  version(link.dataset.release).then(
+    (tag) => {
+      link.textContent = tag;
+    },
+    () => {},
+  );
 }

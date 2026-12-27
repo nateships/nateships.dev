@@ -1,0 +1,59 @@
+[
+  {
+    "id": "hemodiff",
+    "color": "#ff3448",
+    "about": "Diff anything: text, folders, Git changes, images, PDF, CSV and more.",
+    "website": "https://hemodiff.nateships.dev",
+    "repo": "nateships/hemodiff",
+    "releases": true,
+    "install": "brew install --cask nateships/tap/hemodiff"
+  },
+  {
+    "id": "rolle",
+    "color": "#00d67f",
+    "about": "Assume any role, any cloud. Short-lived AWS, Azure and Google Cloud credentials.",
+    "website": "https://getrolle.com",
+    "repo": "nateships/rolle",
+    "releases": true,
+    "install": "brew install --cask nateships/tap/rolle"
+  },
+  {
+    "id": "sleepbar",
+    "name": "SleepBar",
+    "color": "#6d9aff",
+    "about": "Puts your Mac to sleep after a while, at a set time, or when the music stops.",
+    "website": "https://sleepbar.app",
+    "repo": "nateships/sleepbar",
+    "releases": true,
+    "install": "brew install --cask nateships/tap/sleepbar"
+  },
+  {
+    "id": "nate.cx",
+    "color": "#b795ff",
+    "about": "My portfolio, as a Mac desktop in your browser.",
+    "website": "https://nate.cx",
+    "repo": "nateships/nateos"
+  },
+  {
+    "id": "homelab",
+    "color": "#ff9a4d",
+    "about": "GitOps at home. Every change to the cluster is a pull request.",
+    "repo": "nateships/homelab",
+    "stack": ["Talos", "Proxmox", "Cilium", "ArgoCD", "OpenTofu"]
+  },
+  {
+    "id": "abm-jamf-sync",
+    "color": "#4fd3ea",
+    "about": "A GitHub Action that copies Apple Business Manager orders and AppleCare to Jamf Pro.",
+    "repo": "nateships/abm-jamf-sync",
+    "releases": true,
+    "stack": ["GitHub Actions", "Python"]
+  },
+  {
+    "id": "dotfiles",
+    "color": "#ffd05c",
+    "about": "One command to a familiar shell on a new Mac.",
+    "repo": "nateships/dotfiles",
+    "stack": ["chezmoi", "zsh", "tmux", "Neovim", "mise"]
+  }
+]

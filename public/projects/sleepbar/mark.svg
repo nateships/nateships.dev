@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="372" height="330" viewBox="0 0 372 330">
+  <mask id="a"><path fill="#fff" d="M0 0H372V330H0Z"/><circle cx="238" cy="118" r="140"/></mask>
+  <circle cx="165" cy="165" r="165" mask="url(#a)"/>
+  <path d="M190 120h100v28l-58 46h58v28h-100v-28l58-46h-58ZM304 22h68v20l-39 31h39v20h-68v-20l39-31h-39Z"/>
+</svg>
