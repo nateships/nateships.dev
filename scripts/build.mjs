@@ -50,7 +50,11 @@ const featured = projects.filter((p) => p.featured);
 const more = projects.filter((p) => !p.featured);
 const mark = (p) =>
   p.icon ? `<img class="mark" src="/${esc(p.icon)}" alt="">` : icon(p.symbol || "terminal");
-const github = `<a href="https://github.com/nateships">${icon("github")}GitHub ${icon("out")}</a>`;
+const profile = (key, name, url) =>
+  `<a class="profile" href="${url}" aria-label="${name}">${icon(key)}<span>${name}</span>${icon("out")}</a>`;
+const profiles =
+  profile("github", "GitHub", "https://github.com/nateships") +
+  profile("linkedin", "LinkedIn", "https://www.linkedin.com/in/nateofarrell/");
 const release = (p) =>
   p.version
     ? `<a class="version" aria-label="${esc(p.name)} release ${esc(p.version)}"
@@ -161,7 +165,7 @@ const html = `<!doctype html>
         <summary>Projects ${icon("chevron")}</summary>
         <div>${projects.map((p) => `<a href="#${p.repo}">${mark(p)}${esc(p.name)}</a>`).join("")}</div>
       </details>
-      ${github}
+      ${profiles}
     </nav>
     <div class="studio">
       <div class="scene">
@@ -218,7 +222,7 @@ const html = `<!doctype html>
     </section>
   </main>
   <footer class="wrap"><a href="#top"><img src="/favicon.svg" alt="" width="24" height="20">nateships.dev</a>
-    <a href="https://nate.cx">nate.cx ${icon("out")}</a>${github}</footer>
+    <a href="https://nate.cx">nate.cx ${icon("out")}</a>${profiles}</footer>
   <dialog class="viewer" aria-label="Product screenshot">
     <div class="image-area" role="button" tabindex="0" aria-label="Toggle actual size"></div>${close}
   </dialog>
