@@ -31,10 +31,18 @@ export function createShell({ projects, strings, current, select, copy, sound })
 
   const commands = {
     log: {
-      about: "the last commits, each hash as 160 bits",
+      about: "the last commits, tap one to send its bits",
       async *run(p) {
-        for (const { sha, date } of await answer(p, `repos/${p.repo}/commits`, commits(p.repo)))
-          yield element("a", { className: "commit", href: `https://github.com/${p.repo}/commit/${sha}` }, element("b", {}, sha.slice(0, 7)), code(sha), element("span", {}, ago(date)));
+        for (const { sha, date } of await answer(p, `repos/${p.repo}/commits`, commits(p.repo))) {
+          const when = element("span", {}, ago(date));
+          const onclick = async () => {
+            strings.send(current(), sha.match(/../g).map((hex) => Number.parseInt(hex, 16)));
+            if (!(await copy(sha))) return;
+            when.textContent = "copied";
+            setTimeout(() => (when.textContent = ago(date)), 1500);
+          };
+          yield element("button", { type: "button", className: "commit", onclick }, element("b", {}, sha.slice(0, 7)), code(sha), when);
+        }
       },
     },
     strum: { about: "play all the lines", now: () => strings.strum() },
