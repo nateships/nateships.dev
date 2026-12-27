@@ -11,6 +11,7 @@
   font-size: clamp(17px, 9px + .55vw, 24px);
 }
 
+html { scroll-padding-bottom: 4.5rem; } /* The command line covers the bottom. */
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0 auto; max-width: 120rem; min-height: 100svh; padding: 0 clamp(18px, 2.5vw, 64px); display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 1rem/1.4 "Mona Sans", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 h1, h2, p { margin: 0; }
@@ -25,12 +26,13 @@ nav { display: flex; gap: 1.4rem; }
 .recent { visibility: hidden; }
 .live .recent { visibility: visible; }
 
-/* The name, and the lines that run from it to the projects. page.js draws both in .wires. */
+/* The name, and the lines that run from it to the projects. strings.js draws both in .wires. */
 .board { position: relative; flex: 1; display: flex; flex-direction: column; }
 h1 svg { display: block; width: 100%; height: auto; }
 .drawn h1 svg { visibility: hidden; }
-.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.name path { pointer-events: stroke; }
+.wires { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.wires canvas { display: block; width: 100%; }
+h1 { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; -webkit-tap-highlight-color: transparent; }
 
 /* A row is a link. Its rule is one of the lines. */
 main { position: relative; padding-left: calc(3.73vw + 1rem); }
@@ -54,9 +56,33 @@ time { font-size: .9rem; white-space: nowrap; }
 .install code { padding: .8rem 0 .8rem 1rem; font: .88rem/1.45 "Geist Mono", ui-monospace, monospace; overflow-wrap: anywhere; }
 button { flex: none; min-height: 44px; padding: 0 1rem; border: 0; background: none; color: var(--c); font: 600 1rem/1 "Mona Sans", system-ui, sans-serif; cursor: pointer; }
 button:hover { color: var(--ink); }
+/* The output of a command covers the picture. */
+.out { grid-area: 1 / 1 / 2 / -1; height: clamp(13.5rem, 40vw, 22rem); padding: .8rem 1rem; overflow: auto; scroll-margin: 1rem 0 4.5rem; background: #000; font: .86rem/1.6 "Geist Mono", ui-monospace, monospace; }
+.shows img, .shows .big { display: none; }
+.out b { font-weight: 500; color: var(--c); }
+.out .said { color: var(--soft); }
+.commit, .file, .entry { display: grid; grid-template-columns: 7ch 1fr auto; gap: 1.5ch; align-items: center; width: 100%; min-height: 0; padding: .16rem 0; color: var(--soft); text-decoration: none; text-align: left; font: inherit; }
+.commit span:last-child { min-width: 11ch; text-align: right; }
+.file { grid-template-columns: 1fr auto; }
+.entry { grid-template-columns: 8ch 1fr; color: var(--soft); }
+.commit:hover, .file:hover, .entry:hover { color: var(--ink); background: #1b1b1f; }
+.code svg { display: block; width: 100%; height: .95em; fill: var(--c); }
+
+/* The command line. */
+.shell { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(50% - 50vw); padding: 0 clamp(18px, 2.5vw, 64px); display: flex; align-items: center; background: #000; border-top: 2px solid var(--on); font: 1rem/1 "Geist Mono", ui-monospace, monospace; }
+.shell label { color: var(--on); white-space: nowrap; }
+.shell input { flex: 1; min-width: 9ch; height: 3.1rem; padding: 0 0 0 1ch; border: 0; outline: 0; background: none; color: var(--ink); caret-color: var(--on); caret-shape: block; font: inherit; }
+.shell input::placeholder { color: #85827c; }
+.keys { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.keys button, .shell button { padding: 0 .7rem; color: var(--ink); font: 1rem/1 "Geist Mono", ui-monospace, monospace; }
+.keys button:hover { color: var(--on); }
+.shell[hidden] { display: none; }
+
 .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (width < 600px) {
+  .shell label span { display: none; }
+  .keys { max-width: 60%; margin-right: -18px; }
   h1 .wide { display: none; }
   main { padding-left: 44px; }
 }
@@ -67,6 +93,7 @@ button:hover { color: var(--ink); }
 @media (width < 1160px) {
   .detail { border: solid var(--c); border-width: 0 3px 3px; border-radius: 0 0 12px 12px; }
   .js article:not(.on) .detail { border-bottom-width: 0; }
+  .keys { max-width: 65%; }
   .js .detail { transition: grid-template-rows .32s cubic-bezier(.3, 0, .1, 1), visibility .32s; }
 }
 
@@ -81,6 +108,8 @@ button:hover { color: var(--ink); }
   html:not(.js) article:hover .detail { z-index: 1; }
   .frame { height: 100%; display: grid; grid-template: minmax(0, 1fr) auto auto / 1fr auto; border: 4px solid var(--c); border-radius: 14px; }
   .frame img { grid-column: 1 / -1; height: 100%; }
+  .out { height: 100%; }
+  .shows .about, .shows .links { display: none; }
   .big { grid-column: 1 / -1; padding: 1.6rem 1.2rem; font-size: 3.4rem; }
   .about { padding: .8rem 1rem .8rem 1.2rem; }
   .links { padding: .8rem 1.2rem .8rem 0; }
@@ -90,4 +119,11 @@ button:hover { color: var(--ink); }
 
 @media (1160px <= width < 1380px) {
   time { display: none; }
+}
+
+@media (width >= 1160px) and (height < 860px) {
+  header { padding: .7rem 0 .6rem; }
+  footer { padding: .4rem 0 .5rem; }
+  main { margin-top: .5rem; padding-bottom: 1rem; }
+  .row { min-height: 2.25rem; }
 }

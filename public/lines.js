@@ -2,7 +2,7 @@
 //
 // A letter has one or two bundles of parallel lines. A bundle follows a path of straight parts and quarter
 // circles, and each line keeps its distance from that path, so all the corners are concentric.
-// build.mjs draws the name for the first paint, and page.js draws it again when the lines change.
+// build.mjs draws the name for the first paint, and strings.js draws it again as strings that move.
 
 /** Shares the width of a bundle between its lines. Gives the thickness of each line and its distance from the middle. */
 export function spread(width, weights) {
@@ -40,6 +40,32 @@ export function trace([x, y, steps], offset) {
     path += `A${r} ${r} 0 0 ${turn > 0 ? 1 : 0} ${round(x + bx * radius - by * offset)} ${round(y + by * radius + bx * offset)}`;
   });
   return path;
+}
+
+/** Points along the middle of a bundle, about `gap` apart: x, y, and the direction to the right of the way we go. */
+export function sample([x, y, steps], gap) {
+  const points = [];
+  let before = 0;
+  steps.forEach(([way, length, radius = 0], i) => {
+    const [ax, ay] = WAY[way];
+    const straight = length - before - radius;
+    const parts = Math.max(1, Math.round(straight / gap));
+    for (let j = 0; j < parts; j++) {
+      const t = before + (straight * j) / parts;
+      points.push([x + ax * t, y + ay * t, -ay, ax]);
+    }
+    x += ax * length;
+    y += ay * length;
+    before = radius;
+    if (!radius) return points.push([x, y, -ay, ax]);
+    const [bx, by] = WAY[steps[i + 1][0]];
+    const bends = Math.max(8, Math.round((radius * Math.PI) / 2 / gap));
+    for (let j = 0; j < bends; j++) {
+      const [cos, sin] = [Math.cos((j / bends) * (Math.PI / 2)), Math.sin((j / bends) * (Math.PI / 2))];
+      points.push([x + radius * (bx - ax - bx * cos + ax * sin), y + radius * (by - ay - by * cos + ay * sin), -(ay * cos + by * sin), ax * cos + bx * sin]);
+    }
+  });
+  return points;
 }
 
 // Each letter gives its width and its bundles. The measures: `w` is the width of a bundle, `x` the height of a

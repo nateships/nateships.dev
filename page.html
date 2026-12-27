@@ -31,9 +31,14 @@
 </main>
 </div>
 <footer>
-  <p>Each line in the name is a project. <span class="recent">The thicker the line, the more recently I worked on it.</span></p>
+  <p>Each line in the name is a project. <span class="recent">The thicker the line, the more recently I worked on it. The bits are its commits.</span></p>
   <a href="https://github.com/nateships?tab=repositories">Everything else on GitHub</a>
 </footer>
+<form class="shell" autocomplete="off" hidden>
+  <label for="command"><span>{{first}}</span> $</label>
+  <input id="command" aria-label="Command" placeholder="type or tap" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  <div class="keys"></div>
+</form>
 <p class="status" role="status"></p>
 <script src="/page.js" type="module"></script>
 <script src="/_vercel/insights/script.js" defer></script>

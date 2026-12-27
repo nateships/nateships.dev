@@ -30,6 +30,7 @@ function article({ id, name = id, color, title, about, website, repo, releases, 
 const names = `${projects.slice(0, 3).map((p) => p.name ?? p.id).join(", ")} and more`;
 const parts = {
   names: escape(names),
+  first: escape(projects[0].name ?? projects[0].id),
   name: still(WIDE, projects.length, "wide") + still(NARROW, projects.length, "narrow"),
   projects: projects.map(article).join("\n"),
 };

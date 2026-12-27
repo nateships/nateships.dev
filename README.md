@@ -26,4 +26,7 @@ node build.mjs && npx serve public
 
 - `build.mjs` writes `public/index.html` from `projects.json` and `page.html`. Vercel runs it when it deploys `main`.
 - `public/lines.js` has the shapes of the letters.
-- `public/page.js` moves the lines. It also gets the versions and the last update of each project from GitHub: the more recent the update, the thicker the line.
+- `public/strings.js` draws the lines and moves them: they ring when a finger or the pointer goes across them. The bits on a line are the hashes of the project's commits from the last 30 days.
+- `public/shell.js` is the command prompt. A command is one entry in `commands`, and it gets a button and a line in `help`.
+- `public/github.js` gets the public data from GitHub: the versions, the files, the commits, and the last push of each project. The more recent the push, the thicker the line. GitHub allows 60 requests an hour from one address, so the browser keeps each answer for 30 minutes.
+- `public/page.js` connects them.
