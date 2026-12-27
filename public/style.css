@@ -1,72 +1,97 @@
 @font-face { font-family: "Mona Sans"; src: url(/fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url(/fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
+/* The page has one theme. Each project owns one color, on the page and in the canvas. */
 :root {
-  color-scheme: light dark;
-  --ground: light-dark(#fff, #0d1117);
-  --ink: light-dark(#1f2328, #f0f6fc);
-  --soft: light-dark(#59636e, #9aa4af);
-  --link: light-dark(#0969da, #6cb0ff);
-  --gutter: max(16px, 4vw);
+  color-scheme: light;
+  --ground: #f3f4f8;
+  --ink: #12151c;
+  --soft: #4d5563;
+  --gutter: clamp(16px, 2.8vw, 48px);
+  --hemodiff: #e5142d;
+  --rolle: #00a065;
+  --sleepbar: #2b50ff;
+  --homelab: #ff6a13;
+  --nateos: #8b3dff;
+  --abm-jamf-sync: #00a9c9;
+  --dotfiles: #ffb800;
 }
 
 * { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.5 "Mona Sans", system-ui, sans-serif; }
 h1, h2, p, ul { margin: 0; padding: 0; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 3px; }
 
-header { padding: clamp(28px, 4vw, 64px) var(--gutter) clamp(24px, 2.6vw, 40px); display: grid; grid-template-columns: 1fr auto; gap: clamp(20px, 2.4vw, 36px) 32px; align-items: baseline; }
-h1 { grid-column: 1 / -1; }
-h1 img { width: 100%; }
-header p { font-size: clamp(19px, 1.7vw, 25px); font-weight: 500; line-height: 1.35; text-wrap: balance; }
-nav { display: flex; gap: 24px; font-weight: 600; }
+.screen { min-height: 100svh; display: grid; grid-template-rows: auto minmax(340px, 1fr) auto; }
 
-/* Each app keeps its own color, from edge to edge. */
+header { padding: 22px var(--gutter); display: flex; justify-content: space-between; align-items: baseline; gap: 12px 32px; font-size: 20px; font-weight: 550; line-height: 1.35; }
+header p { text-wrap: balance; }
+nav { display: flex; gap: 24px; flex: none; }
+
+/* The stage: the commits are the name, or they are the app that you point at. */
+.stage { position: relative; overflow: clip; background: var(--ground); }
+h1 { padding-inline: var(--gutter); font-size: 23vw; font-weight: 900; font-stretch: 75%; line-height: .95; text-transform: uppercase; white-space: nowrap; }
+.js h1 { position: absolute; opacity: 0; font-size: 40px; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.flood { position: absolute; inset: 0; }
+.caption { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 20px; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; pointer-events: none; }
+.built { position: absolute; left: var(--gutter); color: #fff; font-weight: 850; font-stretch: 80%; line-height: .92; letter-spacing: -.02em; pointer-events: none; }
+.built span { display: block; font-size: 18px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; line-height: 1.4; margin-top: 18px; }
+.tag { position: absolute; left: 0; top: 0; max-width: min(440px, 90%); padding: 10px 14px; background: var(--ink); color: #fff; border-left: 8px solid var(--c); font-size: 16px; line-height: 1.35; pointer-events: none; will-change: transform; }
+.tag b { display: block; font-weight: 650; overflow-wrap: anywhere; }
+.stage .shot { position: absolute; max-width: none; opacity: 0; visibility: hidden; }
+.stage .shot.on { opacity: 1; visibility: visible; transition: opacity .45s; }
+
+/* Without the canvas, each app shows its own picture. */
+article .shot { width: 100%; height: 260px; object-fit: cover; object-position: top; }
+
 .apps { display: grid; grid-template-columns: repeat(3, 1fr); color: #fff; }
-article { background: var(--field); padding: clamp(24px, 2.6vw, 44px) var(--pad) 0; --pad: clamp(20px, 2.4vw, 40px); display: grid; grid-template-rows: 72px auto auto auto 1fr; gap: 16px; overflow: clip; }
+article { background: var(--field); padding: 24px var(--pad) 28px; --pad: clamp(20px, 2.8vw, 48px); display: grid; grid-template-rows: 60px auto 1fr auto; gap: 14px; align-items: start; }
 .hemodiff { --field: #640a1d; }
 .rolle { --field: #07402f; }
 .sleepbar { --field: #141f5c; }
 article h2 { align-self: center; }
-article h2 a { display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 700; line-height: 1; text-decoration: none; }
-.hemodiff h2 img { width: 232px; }
-.rolle h2 img { width: 196px; }
-.sleepbar h2 img { width: 60px; }
-article > p:first-of-type { max-width: 38em; min-height: 4.5em; }
+article h2 a { display: flex; align-items: center; gap: 12px; font-size: 31px; font-weight: 700; line-height: 1; text-decoration: none; }
+.hemodiff h2 img { width: 220px; }
+.rolle h2 img { width: 164px; }
+.sleepbar h2 img { width: 54px; }
+article p { max-width: 40em; }
 
-.install { display: flex; align-items: center; background: rgb(0 0 0 / .32); border-radius: 8px; padding-left: 14px; }
-.install code { flex: 1; font: 14px/1.4 "Geist Mono", ui-monospace, monospace; padding-block: 12px; }
-button { font: 600 14px/1 "Mona Sans", system-ui, sans-serif; color: inherit; background: none; border: 0; min-width: 72px; min-height: 44px; cursor: pointer; border-radius: 8px; }
-button:hover { background: rgb(255 255 255 / .14); }
-.links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; font-weight: 600; }
+.install { display: flex; align-items: center; background: rgb(0 0 0 / .34); padding-left: 14px; align-self: end; }
+.install code { flex: 1; font: 14.5px/1.4 "Geist Mono", ui-monospace, monospace; padding-block: 11px; }
+button { font: 600 15px/1 "Mona Sans", system-ui, sans-serif; color: inherit; background: none; border: 0; min-width: 76px; min-height: 44px; cursor: pointer; }
+button:hover { background: rgb(255 255 255 / .16); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 16px; font-weight: 600; }
 
-.shot { display: block; margin: 12px calc(var(--pad) * -1) 0 0; height: clamp(230px, 23vw, 400px); }
-.shot img { width: 170%; max-width: none; border-radius: 10px 0 0 0; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 18px 50px rgb(0 0 0 / .45); }
-.sleepbar .shot { margin-right: 0; }
-.sleepbar .shot img { width: min(100%, 330px); margin-inline: auto; border-radius: 14px 14px 0 0; }
-
-.more { padding: clamp(32px, 4vw, 64px) var(--gutter); }
-.more h2 { font-size: 26px; line-height: 1.2; margin-bottom: 20px; }
-.more ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 40px; }
-.more li > a { font-size: 19px; font-weight: 700; color: var(--link); }
-.more li p { color: var(--soft); font-size: 16px; margin-top: 4px; }
+.more { padding: 36px var(--gutter) 44px; }
+.more ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 36px; }
+.more li { border-top: 10px solid var(--c); padding-top: 12px; }
+.more li > a { font-size: 21px; font-weight: 750; }
+.more li p { color: var(--soft); margin-top: 4px; }
+[data-repo="homelab"] { --c: var(--homelab); }
+[data-repo="nateos"] { --c: var(--nateos); }
+[data-repo="abm-jamf-sync"] { --c: var(--abm-jamf-sync); }
+[data-repo="dotfiles"] { --c: var(--dotfiles); }
 .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-@media (max-width: 1000px) {
+/* On a small screen the stage stays at the top, and the scroll position selects the app. */
+@media (max-width: 960px) {
+  .screen { display: block; }
+  header { font-size: 19px; flex-wrap: wrap; }
+  .stage { position: sticky; top: 0; height: 42svh; z-index: 1; }
+  html:not(.js) .stage { height: auto; position: static; }
+  .caption { font-size: 16px; line-height: 1.35; bottom: 12px; }
   .apps { grid-template-columns: 1fr; }
-  article { --pad: var(--gutter); grid-template-rows: none; }
-  article > p:first-of-type { min-height: 0; }
+  article { --pad: var(--gutter); grid-template-rows: none; padding-block: 32px 40px; gap: 18px; }
+  .js article { min-height: 44svh; align-content: center; }
+  .built span { display: none; }
   .install { justify-self: start; max-width: 100%; }
-  .shot { height: clamp(190px, 38vw, 340px); }
-  .shot img { width: 118%; }
   .more ul { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 640px) {
-  header { grid-template-columns: 1fr; }
-  .shot img { width: 160%; }
-  .sleepbar .shot img { width: 260px; }
+@media (max-width: 560px) {
   .more ul { grid-template-columns: 1fr; }
 }
