@@ -90,6 +90,7 @@ export function animateDesk(scene) {
   let raining = false;
   let launchTime, launchTimer;
   const still = () => paused || reduced.matches;
+  const clearGrid = animateGrid(still);
 
   function rect(x, y, w, h, color, alpha = 1) {
     ctx.globalAlpha = alpha;
@@ -338,6 +339,7 @@ export function animateDesk(scene) {
   // could update the frozen scene after the pause button has been pressed.
   function changeMotion() {
     if (still()) {
+      clearGrid();
       for (const button of [keys, dog, mug, disks, weather]) {
         clearTimeout(button.feedback);
         button.classList.remove("active");
@@ -398,4 +400,79 @@ export function animateDesk(scene) {
   document.body.classList.add("with-motion");
   sync();
   return { resetScreen, redraw };
+}
+
+// The grid itself is static. Only the cells under recent input need animating.
+function animateGrid(still) {
+  const grid = document.querySelector(".pixel-grid");
+  const lit = new Map();
+  let size;
+
+  function clear() {
+    lit.clear();
+    grid.replaceChildren();
+  }
+  function resize() {
+    size = parseInt(getComputedStyle(grid).getPropertyValue("--cell"), 10);
+    clear();
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  // Each step of the diamond ripple is one shadow layer, even at its widest.
+  const rings = [1, 2, 3].map((radius) => {
+    const shadows = [];
+    for (let x = -radius; x <= radius; x++) {
+      const y = radius - Math.abs(x);
+      for (const dy of y ? [y, -y] : [0]) {
+        shadows.push(`calc(${x} * var(--cell)) calc(${dy} * var(--cell))`);
+      }
+    }
+    return shadows.join(",");
+  });
+
+  function flash(left, top, radius) {
+    // Keep a single trail per cell and a single ripple, even on rapid taps.
+    const key = radius || `${left},${top}`;
+    if (lit.has(key) && !radius) return;
+    lit.get(key)?.remove();
+    const cell = document.createElement("span");
+    cell.style.left = left + "px";
+    cell.style.top = top + "px";
+    if (radius) {
+      cell.className = "ring";
+      cell.style.boxShadow = rings[radius - 1];
+    }
+    lit.set(key, cell);
+    grid.append(cell);
+    const fade = cell.animate(
+      [{ opacity: 0 }, { opacity: [1, 1, 0.7, 0.4][radius], offset: 0.1 }, { opacity: 0 }],
+      { duration: 620, delay: radius * 65, fill: "both" },
+    );
+    fade.onfinish = () => {
+      cell.remove();
+      if (lit.get(key) === cell) lit.delete(key);
+    };
+  }
+  function light(x, y, ripple) {
+    const left = Math.floor(x / size) * size;
+    const top = Math.floor(y / size) * size;
+    flash(left, top, 0);
+    if (ripple) rings.forEach((_, i) => flash(left, top, i + 1));
+  }
+  function pointer(event) {
+    if (still() || !event.isPrimary || event.target.closest(".spot, .shot, dialog")) return;
+    const tap = event.type === "pointerup";
+    if (tap && event.button !== 0) return;
+    if (!tap && event.pointerType === "touch") return;
+    light(event.pageX, event.pageY, tap);
+  }
+  document.addEventListener("pointermove", pointer, { passive: true });
+  document.addEventListener("pointerup", pointer, { passive: true });
+  document.addEventListener("focusin", ({ target }) => {
+    if (still() || !target.matches(":focus-visible") || target.closest(".scene, .shot, dialog")) return;
+    const box = target.getBoundingClientRect();
+    light(box.left + box.width / 2 + scrollX, box.top + box.height / 2 + scrollY, true);
+  });
+  return clear;
 }

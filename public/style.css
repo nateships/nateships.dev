@@ -122,11 +122,70 @@ button:hover {
 .skip:focus {
   top: 16px;
 }
+body {
+  position: relative;
+  isolation: isolate;
+}
+.pixel-grid {
+  --cell: 48px;
+  --light: 255 146 85;
+  --sky: 184 80 152;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 425px at 52% 310px, rgb(var(--sky) / 0.19), transparent 76%),
+    radial-gradient(ellipse 44% 470px at 4% 150px, #41317342, transparent),
+    radial-gradient(ellipse 42% 540px at 100% 850px, #33255133, transparent),
+    radial-gradient(ellipse 46% 420px at 0% 100%, rgb(var(--sky) / 0.07), transparent),
+    linear-gradient(#07061b, var(--ink) 660px);
+}
+body:has(.scene.night) .pixel-grid {
+  --sky: 62 100 208;
+  --light: 122 178 255;
+}
+.pixel-grid::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: url("/grid.svg") 0 0 / calc(12 * var(--cell)) calc(10 * var(--cell));
+  mask-image: linear-gradient(#000, #000b 330px, #0005 560px, #0003 87%, #0007);
+}
+.pixel-grid span {
+  position: absolute;
+  width: var(--cell);
+  height: var(--cell);
+  background: rgb(var(--light) / 0.12);
+  box-shadow:
+    0 0 0 1px rgb(var(--light) / 0.25),
+    0 0 60px 16px rgb(var(--light) / 0.12);
+}
+.pixel-grid span::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto -1px;
+  width: 3px;
+  height: 3px;
+  background: rgb(var(--light));
+  box-shadow:
+    var(--cell) 0,
+    0 var(--cell),
+    var(--cell) var(--cell);
+  color: rgb(var(--light));
+}
+.pixel-grid .ring {
+  background: none;
+  color: rgb(var(--light) / 0.13);
+}
+.pixel-grid .ring::before {
+  content: none;
+}
 header {
   position: relative;
   isolation: isolate;
   z-index: 1;
-  background: #07061b;
 }
 nav {
   position: absolute;
@@ -205,18 +264,13 @@ summary::-webkit-details-marker {
   display: flex;
   align-items: center;
 }
-.studio::before,
-.studio::after {
+.scene::after {
   content: "";
   z-index: 1;
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, #05051cba, transparent 28%, transparent 83%, var(--ink));
+  background: linear-gradient(#05051cba, transparent 28%, transparent 83%, var(--ink));
   pointer-events: none;
-}
-.studio::after {
-  background: linear-gradient(to right, #080719 0%, #0807193d 34%, transparent 52%);
-  z-index: 0;
 }
 .studio > .wrap {
   position: relative;
@@ -277,12 +331,15 @@ h1 svg {
   box-shadow: none;
 }
 .scene {
+  --sides: linear-gradient(to right, transparent 22%, #000 34%);
   position: absolute;
   bottom: 0;
   right: -3%;
   width: 90vw;
   aspect-ratio: 1983/793;
-  mask-image: linear-gradient(to right, transparent, #000 30%);
+  mask-image: var(--sides), linear-gradient(to top, transparent, #000 15%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 .art {
   width: 100%;
