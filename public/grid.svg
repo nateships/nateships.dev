@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="480" viewBox="0 0 576 480" shape-rendering="crispEdges">
+  <pattern id="cell" width="48" height="48" patternUnits="userSpaceOnUse">
+    <path fill="#b6a1ff" fill-opacity=".08" d="M0 0h48v1H1v47H0z"/>
+  </pattern>
+  <rect width="100%" height="100%" fill="url(#cell)"/>
+  <path fill="#ad92ff" fill-opacity=".045" d="M48 96h48v48H48zM432 48h48v48h-48zM336 384h48v48h-48zM192 240h48v48h-48z"/>
+  <path stroke="#c8afff" stroke-opacity=".38" d="M44 144.5h9m-4.5-4.5v9M332 96.5h9m-4.5-4.5v9M188 432.5h9m-4.5-4.5v9M476 336.5h9m-4.5-4.5v9"/>
+  <path fill="#ffab87" fill-opacity=".68" d="M527 143h3v3h-3zM95 335h3v3h-3zM383 431h3v3h-3z"/>
+  <path fill="#b8a2ff" fill-opacity=".52" d="M191 95h3v3h-3zM47 239h3v3h-3zM239 335h3v3h-3zM431 239h3v3h-3zM527 47h3v3h-3z"/>
+</svg>

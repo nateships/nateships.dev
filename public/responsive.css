@@ -2,7 +2,7 @@
   .scene {
     width: 1560px;
     right: calc((100vw - 1820px) / 2);
-    mask-image: linear-gradient(to left, transparent, #000 11%, #000 88%, transparent);
+    --sides: linear-gradient(to right, transparent 22%, #000 34%, #000 89%, transparent);
   }
 }
 @media (max-width: 1120px) {
@@ -21,10 +21,7 @@
   .scene {
     width: 94vw;
     right: -5vw;
-    mask-image: linear-gradient(transparent, #000 16%);
-  }
-  .studio::after {
-    background: linear-gradient(to right, #07061b 10%, transparent 47%);
+    mask-image: var(--sides), linear-gradient(transparent, #000 16%, #000 85%, transparent);
   }
   .studio {
     height: max(38vw, 380px);
@@ -107,6 +104,9 @@
   }
 }
 @media (max-width: 760px) {
+  .pixel-grid {
+    --cell: 36px;
+  }
   .wrap {
     width: 89%;
   }
@@ -157,7 +157,7 @@
   .scene {
     width: 155vw;
     right: -2vw;
-    mask-image: linear-gradient(transparent, #000 17%);
+    mask-image: linear-gradient(transparent, #000 17%, #000 88%, transparent);
   }
   .keyboard {
     height: 14%;
@@ -175,10 +175,7 @@
   .studio {
     padding-bottom: 60vw;
   }
-  .studio::after {
-    display: none;
-  }
-  .studio::before {
+  .scene::after {
     background: linear-gradient(transparent 88%, var(--ink));
   }
   .motion-toggle::after {

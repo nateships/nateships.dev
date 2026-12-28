@@ -4,6 +4,8 @@ Nate’s open source apps and projects, built as a static site. The CRT cycles t
 
 Use the orange cursor at the end of the wordmark to pause or resume animations. The scene also stops when out of view and respects the system’s reduced-motion preference. Every desk control works by click, tap, or keyboard.
 
+Move across the background to light up the grid. Tap, click, or tab through links to send a ripple across it. The lights follow the desk’s time of day. The grid stays still when animations are paused, reduced motion is on, or JavaScript is off.
+
 <details>
 <summary>Desk secrets</summary>
 

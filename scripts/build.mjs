@@ -157,6 +157,7 @@ const html = `<!doctype html>
   <script type="module" src="/main.js"></script>
 </head>
 <body id="top">
+  <div class="pixel-grid" aria-hidden="true"></div>
   <a href="#projects" class="skip">Skip to projects</a>
   <header>
     <nav class="wrap" aria-label="Main navigation">
