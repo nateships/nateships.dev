@@ -1,7 +1,7 @@
 [tools]
 node = "26"
 hk = "2.19.0"         # git hooks (hk.pkl), also run in CI
-arbitre = "3.1.0"     # workflow correctness, security and policy
+arbitre = "3.2.0"     # workflow correctness, security and policy
 
 [tasks.setup]
 description = "Install the git hooks. Run once for each clone"
