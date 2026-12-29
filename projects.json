@@ -41,7 +41,7 @@
     "featured": true,
     "screenshot": "sleepbar.webp",
     "alt": "SleepBar’s menu with preset and custom timers, sleep modes, and a pre-sleep alert.",
-    "size": [690, 1334]
+    "size": [688, 1072]
   },
   {
     "repo": "nateos",
