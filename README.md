@@ -35,7 +35,9 @@ Append one object to [projects.json](./projects.json). The only required fields 
 
 Optional fields include `website`, `guide`, `version` (release tag), `command`, and `icon`. For a featured app, set `featured` to true and include a `screenshot`, its `size` in pixels as [width, height], and `alt` text. Images are relative to [public](./public). The optional `logo` is a complete wordmark. The optional `scene` selects custom CRT artwork.
 
-Vercel builds and `mise run build --refresh` check public GitHub releases for versioned entries. A failed lookup falls back to the version in the file. The page makes no GitHub API requests from visitors’ browsers. Update saved versions periodically so offline builds stay current.
+Renovate checks the projects with a `version` for stable GitHub releases and groups updates into a pull request. Once checks pass, Renovate merges it and Vercel rebuilds the site. Keep `repo` before `version` and use `{version}` in a command to insert the same tag as the release link.
+
+Vercel builds and `mise run build --refresh` also check public GitHub releases at build time. A failed lookup falls back to the version in the file. Visitors’ browsers make no GitHub API requests.
 
 ## Deployment
 

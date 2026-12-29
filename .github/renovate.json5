@@ -7,7 +7,31 @@
   // Wait for a release to age before proposing it. Limits exposure to a
   // compromised tag that gets pulled quickly.
   minimumReleaseAge: "3 days",
+  customManagers: [
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^projects\\.json$/"],
+      // Stay within one project, including when the preceding entry has no release.
+      matchStrings: [
+        '"repo"\\s*:\\s*"(?<repo>[\\w.-]+)"[^{}]*?"version"\\s*:\\s*"(?<currentValue>v\\d+\\.\\d+\\.\\d+)"',
+      ],
+      depNameTemplate: "nateships/{{{repo}}}",
+      datasourceTemplate: "github-releases",
+      versioningTemplate: "semver",
+    },
+  ],
   packageRules: [
+    {
+      // Public release links only. No project code runs during the build.
+      matchManagers: ["custom.regex"],
+      matchFileNames: ["projects.json"],
+      allowedVersions: "/^v\\d+\\.\\d+\\.\\d+$/",
+      minimumReleaseAge: "0 days",
+      groupName: "project releases",
+      separateMajorMinor: false,
+      automerge: true,
+      platformAutomerge: false,
+    },
     {
       // GitHub Actions: patch, minor, and digest bumps merge once CI passes.
       // Majors open a PR for review.
