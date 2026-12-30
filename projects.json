@@ -2,7 +2,7 @@
   {
     "repo": "hemodiff",
     "website": "https://hemodiff.nateships.dev",
-    "version": "v0.2.0",
+    "version": "v0.3.0",
     "icon": "hemodiff-mark.svg",
     "logo": "hemodiff.svg",
     "intro": "Diff anything.",
