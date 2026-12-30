@@ -34,11 +34,7 @@ if (process.env.VERCEL || process.argv.includes("--refresh")) {
           );
           if (!res.ok) throw Error(res.status);
           const { tag_name } = await res.json();
-          if (/^v\d+\.\d+\.\d+$/.test(tag_name)) {
-            if (p.command?.startsWith("uses: "))
-              p.command = p.command.replace("@" + p.version, "@" + tag_name);
-            p.version = tag_name;
-          }
+          if (/^v\d+\.\d+\.\d+$/.test(tag_name)) p.version = tag_name;
         } catch (error) {
           console.warn("Using saved release for", p.repo, error.message);
         }
@@ -68,7 +64,7 @@ const links = (p) => `<div class="links">
 const command = (p) =>
   p.command
     ? `<div class="command">
-  <code>${esc(p.command)}</code>
+  <code>${esc(p.command.replace("{version}", p.version))}</code>
   <button type="button" class="copy-btn enhanced" aria-label="Copy ${esc(p.name)} ${p.command.startsWith("uses:") ? "workflow step" : "install command"}">
     ${icon("copy")}${icon("done")}<span>Copy</span>
   </button>

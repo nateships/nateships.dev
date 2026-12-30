@@ -2,7 +2,7 @@
   {
     "repo": "hemodiff",
     "website": "https://hemodiff.nateships.dev",
-    "version": "v0.1.0",
+    "version": "v0.2.0",
     "icon": "hemodiff-mark.svg",
     "logo": "hemodiff.svg",
     "intro": "Diff anything.",
@@ -10,14 +10,14 @@
     "command": "brew install --cask nateships/tap/hemodiff",
     "featured": true,
     "screenshot": "hemodiff.webp",
-    "alt": "hemodiff showing two versions of a Python file side by side, with edits linked in blue and red.",
+    "alt": "hemodiff comparing two versions of transfusion.py side by side, with blue and red bands linking changed lines.",
     "size": [2560, 1640]
   },
   {
     "repo": "rolle",
     "scene": "cloud",
     "website": "https://rolle.nateships.dev",
-    "version": "v0.21.6",
+    "version": "v0.22.1",
     "icon": "rolle-icon.png",
     "logo": "rolle.svg",
     "intro": "Assume any role, any cloud.",
@@ -25,15 +25,15 @@
     "command": "brew install --cask nateships/tap/rolle",
     "featured": true,
     "screenshot": "rolle.png",
-    "alt": "The rolle dashboard showing roles and sessions across AWS, Azure, and Google Cloud.",
-    "size": [2560, 1520]
+    "alt": "The rolle dashboard with roles grouped by AWS account and two active sessions showing time remaining.",
+    "size": [2560, 1440]
   },
   {
     "repo": "sleepbar",
     "scene": "sleep",
     "name": "SleepBar",
     "website": "https://sleepbar.nateships.dev",
-    "version": "v1.4.0",
+    "version": "v1.6.0",
     "icon": "sleepbar-icon.webp",
     "intro": "A sleep timer for your Mac.",
     "description": "Put it to sleep after a while, at a set time, or when the music stops.",
@@ -62,7 +62,7 @@
     "symbol": "sync",
     "description": "A GitHub Action that copies Apple Business Manager orders and AppleCare data to Jamf Pro.",
     "guide": "https://github.com/nateships/abm-jamf-sync#quick-start",
-    "command": "uses: nateships/abm-jamf-sync@v1.2.0"
+    "command": "uses: nateships/abm-jamf-sync@{version}"
   },
   {
     "repo": "dotfiles",
